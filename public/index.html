@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mao en línia</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="login">
+    <h1>Mao</h1>
+    <label>El teu nom <input id="name" maxlength="20" autocomplete="off"></label>
+    <label>Codi de la sala <input id="code" maxlength="6" autocomplete="off" placeholder="Buit per crear-ne una"></label>
+    <button id="enter">Entra</button>
+  </main>
+
+  <main id="game" hidden>
+    <header>
+      <span>Sala <strong id="room"></strong></span>
+      <button id="copy">Copia l'enllaç</button>
+      <button id="undo">Desfés</button>
+      <button id="start"></button>
+    </header>
+    <p id="banner" hidden></p>
+
+    <div id="arena">
+      <div id="felt"></div>
+      <div id="center">
+        <button id="draw" aria-label="Roba una carta">
+          <span class="card back"></span>
+          <strong id="count"></strong>
+          <span>Roba</span>
+        </button>
+        <div id="table"></div>
+      </div>
+      <ul id="players"></ul>
+    </div>
+
+    <div class="bar">
+      <button id="reshuffle" hidden>Torna a barrejar</button>
+      <button id="discard" hidden>Descarta la carta triada</button>
+    </div>
+    <div class="bar">
+      <label>Gir <input id="rot" type="range" min="-180" max="180" step="5" value="0"> <output id="rotv">0°</output></label>
+      <label><input id="down" type="checkbox"> De cara avall</label>
+      <span id="preview"></span>
+    </div>
+    <p class="hint">Arrossega una carta fins a la taula, o tria-la i toca el lloc on la vols deixar.</p>
+    <div id="hand"></div>
+
+    <details>
+      <summary>Historial</summary>
+      <ol id="log" reversed></ol>
+    </details>
+  </main>
+
+  <p id="error" role="alert" hidden></p>
+  <script src="/cards.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
